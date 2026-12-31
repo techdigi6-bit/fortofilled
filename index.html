@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProtoFino — Agensi &amp; Studio Pengembangan Web</title>
+  <meta name="description" content="Portofolio ProtoFino, lembaga dan studio developer yang membangun aplikasi web modern, cepat, dan responsif. Lihat 4 proyek pilihan dan hubungi tim kami melalui formulir atau WhatsApp.">
+  <meta name="theme-color" content="#0b0f0e">
+  <meta property="og:title" content="ProtoFino — Full-Stack Web Developer Portfolio">
+  <meta property="og:description" content="4 proyek web app, e-commerce, dan dashboard modern. Siap membantu membangun produk digital bisnis Anda.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f0e'/%3E%3Ctext x='14' y='44' font-family='sans-serif' font-weight='700' font-size='34' fill='%23f3f7f5'%3EP%3C/text%3E%3Ccircle cx='48' cy='40' r='6' fill='%2310b981'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply saved theme immediately to avoid flash
+    (function () {
+      try {
+        var saved = localStorage.getItem('protofino-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Subtle Background Texture -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--mid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="ProtoFino Beranda">
+        <span class="brand-mark">PF</span>
+        <span class="brand-name">ProtoFino<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link is-active">Beranda</a>
+        <a href="#proyek" class="nav-link">Proyek</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#" class="btn btn-wa btn-sm nav-wa-btn" data-wa-link="general" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="container mobile-nav-links" aria-label="Navigasi seluler">
+        <a href="#beranda" class="mobile-nav-link">Beranda</a>
+        <a href="#proyek" class="mobile-nav-link">Proyek Pilihan (4)</a>
+        <a href="#tentang" class="mobile-nav-link">Tentang &amp; Keahlian</a>
+        <a href="#kontak" class="mobile-nav-link">Kontak</a>
+        <a href="#" class="btn btn-wa btn-block" data-wa-link="general" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Chat Langsung di WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Tersedia untuk proyek bisnis &amp; kemitraan baru</span>
+          </div>
+
+          <h1 class="hero-title">
+            Membangun produk web yang <span class="text-accent">cepat, modern,</span> &amp; siap berkembang.
+          </h1>
+
+          <p class="hero-desc">
+            Kami adalah <strong id="agencyNameHero">ProtoFino</strong> — lembaga &amp; studio pengembangan perangkat lunak berbasis di Jakarta. Tim engineer dan desainer kami membantu bisnis, UMKM, dan startup mengubah ide menjadi aplikasi web, e-commerce, serta dashboard interaktif yang rapi dan berkinerja tinggi.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyek" class="btn btn-primary btn-lg">
+              <span>Lihat 4 Proyek</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#" class="btn btn-wa-outline btn-lg" data-wa-link="general" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Hubungi via WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Ringkasan pengalaman">
+            <div class="metric-item">
+              <span class="metric-value">04<span class="text-accent">+</span></span>
+              <span class="metric-label">Proyek Selesai</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">99<span class="text-accent">%</span></span>
+              <span class="metric-label">Fokus Performa &amp; UX</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">&lt; 24j</span>
+              <span class="metric-label">Rata-rata Respon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="agency-stage" role="img" aria-label="Animasi ilustrasi ekosistem tim pengembang ProtoFino dengan orbit arsitektur web, backend, UI/UX, dan cloud">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="stage-glow" aria-hidden="true"></div>
+
+            <!-- Floating Top Badge -->
+            <div class="stage-badge stage-badge--top">
+              <span class="badge-mono">AGENCY STUDIO</span>
+              <strong>Web &bull; Mobile &bull; UI/UX &bull; API</strong>
+            </div>
+
+            <!-- Animated Orbital Hub -->
+            <div class="orbit-system" aria-hidden="true">
+              <div class="orbit-ring orbit-ring--outer">
+                <span class="orbit-node orbit-node--a">UI/UX</span>
+                <span class="orbit-node orbit-node--b">Cloud</span>
+              </div>
+              <div class="orbit-ring orbit-ring--inner">
+                <span class="orbit-dot orbit-dot--1"></span>
+                <span class="orbit-dot orbit-dot--2"></span>
+              </div>
+              <div class="orbit-ring orbit-ring--pulse"></div>
+              <div class="stage-core">
+                <span class="stage-core-mark">PF</span>
+                <span class="stage-core-sub">STUDIO</span>
+              </div>
+            </div>
+
+            <!-- Animated Live Build Card -->
+            <div class="stage-terminal" aria-hidden="true">
+              <div class="terminal-head">
+                <div class="terminal-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">protofino-pipeline.ts</span>
+                <span class="terminal-status">LIVE</span>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-line">
+                  <span class="term-prompt">&gt;</span>
+                  <span class="term-cmd">build --team=fullstack</span>
+                </div>
+                <div class="terminal-line term-ok">
+                  <span>&#10003;</span>
+                  <span>Deploy sukses &bull; 99+ Perf<span class="term-cursor"></span></span>
+                </div>
+                <div class="terminal-progress">
+                  <span class="terminal-progress-bar"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Bottom Badge -->
+            <div class="stage-badge stage-badge--bottom">
+              <div class="badge-location">
+                <span class="pulse-mini" aria-hidden="true"></span>
+                <span>Jakarta, Indonesia</span>
+              </div>
+              <span class="badge-sub">Remote &amp; Onsite Partnership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Strip -->
+    <section class="tech-strip" aria-label="Teknologi utama yang digunakan">
+      <div class="container tech-strip-inner">
+        <span class="tech-strip-label">Tech Stack</span>
+        <div class="tech-marquee">
+          <div class="tech-marquee-track">
+            <div class="tech-list">
+              <span>React 19</span>
+              <span>TypeScript</span>
+              <span>Vite</span>
+              <span>Tailwind CSS</span>
+              <span>Python</span>
+              <span>Flask</span>
+              <span>SQLite</span>
+              <span>PWA</span>
+              <span>Motion</span>
+              <span>Gemini AI</span>
+            </div>
+            <div class="tech-list" aria-hidden="true">
+              <span>React 19</span>
+              <span>TypeScript</span>
+              <span>Vite</span>
+              <span>Tailwind CSS</span>
+              <span>Python</span>
+              <span>Flask</span>
+              <span>SQLite</span>
+              <span>PWA</span>
+              <span>Motion</span>
+              <span>Gemini AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section -->
+    <section class="section" id="proyek">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">01 / Portofolio Pilihan</p>
+            <h2 class="section-title">4 Proyek yang Telah Dibangun</h2>
+            <p class="section-subtitle">
+              Kumpulan aplikasi web, marketplace, dan sistem manajemen yang dirancang untuk menyelesaikan masalah nyata dengan antarmuka bersih serta performa optimal.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter kategori proyek" id="filterTabs">
+            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Semua (4)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web-app">Web App</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="dashboard">Dashboard</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="pwa">PWA &amp; HRD</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ecommerce">E-Commerce</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Analytics</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <!-- Cards populated cleanly by script.js -->
+        </div>
+
+        <div class="projects-cta reveal">
+          <p>Punya kebutuhan aplikasi khusus atau ingin melihat studi kasus lebih rinci?</p>
+          <a href="#" class="text-link" data-wa-link="project-inquiry" target="_blank" rel="noopener noreferrer">
+            Diskusikan lewat WhatsApp
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Services Section -->
+    <section class="section section-alt" id="tentang">
+      <div class="container">
+        <div class="about-top reveal">
+          <div>
+            <p class="eyebrow">02 / Tentang Kami &amp; Keahlian</p>
+            <h2 class="section-title">Pendekatan rekayasa tim yang rapi, dari desain hingga produksi.</h2>
+          </div>
+          <p class="about-bio">
+            Kami percaya produk digital yang kuat bukan hanya terlihat modern, tetapi juga cepat diakses, nyaman di perangkat mobile, serta mudah dirawat. Tim multidisiplin ProtoFino mengerjakan setiap proyek dengan arsitektur kode bersih, komunikasi transparan, dan dokumentasi yang jelas.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="capability-card reveal">
+            <span class="cap-index">01</span>
+            <h3>Frontend &amp; UI Engineering</h3>
+            <p>Antarmuka responsif dan aksesibel dengan React, Next.js, Vue, serta Tailwind CSS yang terasa ringan dan konsisten di semua ukuran layar.</p>
+            <ul class="cap-tags">
+              <li>Responsive UI</li>
+              <li>Design System</li>
+              <li>Core Web Vitals</li>
+            </ul>
+          </article>
+
+          <article class="capability-card reveal">
+            <span class="cap-index">02</span>
+            <h3>Backend &amp; API Architecture</h3>
+            <p>Pembangunan REST API aman, integrasi payment gateway (Midtrans/Xendit), notifikasi WhatsApp otomatis, serta perancangan database relasional.</p>
+            <ul class="cap-tags">
+              <li>Node.js / Laravel</li>
+              <li>PostgreSQL</li>
+              <li>Payment &amp; WA API</li>
+            </ul>
+          </article>
+
+          <article class="capability-card reveal">
+            <span class="cap-index">03</span>
+            <h3>Optimasi &amp; Deployment</h3>
+            <p>Konfigurasi CI/CD, containerization Docker, optimasi SEO teknis, dan monitoring pasca-rilis agar aplikasi Anda berjalan stabil.</p>
+            <ul class="cap-tags">
+              <li>Docker &amp; Cloud</li>
+              <li>SEO Teknis</li>
+              <li>Maintenance</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="process-wrap reveal">
+          <p class="process-heading">Alur Kerja Sederhana</p>
+          <div class="process-grid">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <h4>Diskusi &amp; Scope</h4>
+              <p>Memahami tujuan bisnis, target pengguna, dan daftar fitur utama.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <h4>Desain &amp; Arsitektur</h4>
+              <p>Menyusun wireframe, arah visual modern, serta skema data aplikasi.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <h4>Development</h4>
+              <p>Pengembangan bertahap dengan update progres rutin melalui WhatsApp.</p>
+            </div>
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <h4>Testing &amp; Launch</h4>
+              <p>Uji responsivitas, performa, deploy ke produksi, dan dukungan awal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">03 / Hubungi Kami</p>
+          <h2 class="section-title">Mari wujudkan ide proyek Anda bersama tim kami.</h2>
+          <p class="section-subtitle">
+            Kirimkan detail kebutuhan Anda melalui formulir di samping, atau klik tombol WhatsApp untuk terhubung langsung dengan tim ProtoFino dan konsultasi gratis.
+          </p>
+
+          <!-- Highlighted WhatsApp CTA Card -->
+          <div class="wa-card">
+            <div class="wa-card-top">
+              <div class="wa-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="wa-card-title">Butuh Respon Cepat?</p>
+                <p class="wa-card-sub">Online Senin – Sabtu, 09.00 – 19.00 WIB</p>
+              </div>
+            </div>
+            <a href="#" class="btn btn-wa btn-block" data-wa-link="general" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Chat WhatsApp Sekarang</span>
+            </a>
+          </div>
+
+          <ul class="contact-details">
+            <li>
+              <span class="detail-label">Email</span>
+              <div class="detail-value-row">
+                <a href="mailto:halo@protofino.dev" id="contactEmailDisplay">halo@protofino.dev</a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Salin alamat email">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Salin</span>
+                </button>
+              </div>
+            </li>
+            <li>
+              <span class="detail-label">WhatsApp</span>
+              <a href="#" class="detail-value" id="contactPhoneDisplay" data-wa-link="general" target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a>
+            </li>
+            <li>
+              <span class="detail-label">Lokasi</span>
+              <span class="detail-value">Jakarta Selatan, Indonesia</span>
+            </li>
+          </ul>
+
+          <div class="social-links" aria-label="Tautan media sosial">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.82.57A12 12 0 0 0 12 .5z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card reveal">
+          <div id="formSuccessState" class="form-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3>Pesan Berhasil Dicatat!</h3>
+            <p class="success-desc">
+              Terima kasih, <strong id="successName">Klien</strong>. Ringkasan pesan Anda sudah tersimpan. Untuk respon tercepat, Anda juga bisa langsung meneruskannya ke WhatsApp.
+            </p>
+            <div class="success-summary" id="successSummary"></div>
+            <div class="success-actions">
+              <a href="#" id="successWaBtn" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+                <span>Teruskan ke WhatsApp</span>
+              </a>
+              <button type="button" class="btn btn-secondary" id="copySummaryBtn">Salin Ringkasan</button>
+              <button type="button" class="btn btn-ghost" id="sendAnotherBtn">Kirim Pesan Lain</button>
+            </div>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-head">
+              <h3>Formulir Kontak</h3>
+              <p>Isi brief singkat proyek Anda. Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="clientName" name="name" placeholder="Contoh: Budi Santoso" autocomplete="name" required>
+                <span class="field-error" id="errorName" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="clientEmail">Alamat Email <span class="req">*</span></label>
+                <input type="email" id="clientEmail" name="email" placeholder="nama@perusahaan.com" autocomplete="email" required>
+                <span class="field-error" id="errorEmail" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientPhone">Nomor WhatsApp</label>
+                <input type="tel" id="clientPhone" name="phone" placeholder="0812xxxxxxxx" autocomplete="tel">
+                <span class="field-error" id="errorPhone" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="projectType">Jenis Layanan <span class="req">*</span></label>
+                <select id="projectType" name="service" required>
+                  <option value="">Pilih jenis layanan</option>
+                  <option value="Landing Page / Company Profile">Landing Page / Company Profile</option>
+                  <option value="Web App / SaaS">Web App / SaaS</option>
+                  <option value="E-Commerce / Marketplace">E-Commerce / Marketplace</option>
+                  <option value="Dashboard & Integrasi API">Dashboard &amp; Integrasi API</option>
+                  <option value="Lainnya / Konsultasi">Lainnya / Konsultasi</option>
+                </select>
+                <span class="field-error" id="errorService" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="projectBudget">Estimasi Budget</label>
+              <select id="projectBudget" name="budget">
+                <option value="Belum ditentukan">Belum ditentukan / Diskusi dulu</option>
+                <option value="Di bawah Rp 5 juta">Di bawah Rp 5 juta</option>
+                <option value="Rp 5 juta – Rp 15 juta">Rp 5 juta – Rp 15 juta</option>
+                <option value="Rp 15 juta – Rp 35 juta">Rp 15 juta – Rp 35 juta</option>
+                <option value="Di atas Rp 35 juta">Di atas Rp 35 juta</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="clientMessage">Detail Pesan / Brief Proyek <span class="req">*</span></label>
+                <span class="char-count" id="charCount">0 / 1000</span>
+              </div>
+              <textarea id="clientMessage" name="message" rows="5" maxlength="1000" placeholder="Ceritakan gambaran aplikasi, fitur yang diinginkan, atau target waktu peluncuran..." required></textarea>
+              <span class="field-error" id="errorMessage" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                <span class="btn-label">Kirim Pesan</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <button type="button" class="btn btn-wa-outline btn-lg" id="sendFormWaBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+                <span>Kirim via WhatsApp</span>
+              </button>
+            </div>
+            <p class="form-note">Pesan Anda aman dan hanya digunakan untuk membalas pertanyaan proyek Anda.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#beranda" class="brand">
+          <span class="brand-mark">PF</span>
+          <span class="brand-name">ProtoFino<span class="accent-dot">.</span></span>
+        </a>
+        <p class="footer-copy">&copy; <span id="currentYear">2026</span> ProtoFino. Dibangun dengan fokus pada kecepatan &amp; kenyamanan pengguna.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+        <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+          Ke Atas
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel" role="document">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail proyek">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modalImage" alt="">
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-index" id="modalIndex">01</span>
+          <span class="modal-category" id="modalCategory">Web App</span>
+          <span class="modal-year" id="modalYear">2026</span>
+        </div>
+
+        <h2 class="modal-title" id="modalTitle">Judul Proyek</h2>
+        <p class="modal-tagline" id="modalTagline"></p>
+
+        <div class="modal-stats" id="modalStats"></div>
+
+        <div class="modal-columns">
+          <div>
+            <h4>Tantangan</h4>
+            <p id="modalChallenge"></p>
+          </div>
+          <div>
+            <h4>Solusi</h4>
+            <p id="modalSolution"></p>
+          </div>
+        </div>
+
+        <div class="modal-features-wrap">
+          <h4>Fitur Utama</h4>
+          <ul class="modal-features" id="modalFeatures"></ul>
+        </div>
+
+        <div class="modal-stack-wrap">
+          <h4>Teknologi</h4>
+          <div class="card-tags" id="modalStack"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="btn btn-wa" id="modalWaBtn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Diskusikan Proyek Serupa</span>
+          </a>
+          <a href="#" class="btn btn-secondary" id="modalDemoBtn" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          <a href="#" class="btn btn-ghost" id="modalRepoBtn" target="_blank" rel="noopener noreferrer">Source Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="wa-fab" data-wa-link="general" target="_blank" rel="noopener noreferrer" aria-label="Hubungi tim ProtoFino via WhatsApp">
+    <span class="wa-fab-pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="wa-fab-label">Chat WhatsApp</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

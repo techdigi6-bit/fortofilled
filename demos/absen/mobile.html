@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./static/icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="./static/icons/icon-192.png" />
+  <title>AbsenKu Mobile - Absensi Karyawan</title>
+  <link rel="stylesheet" href="./static/css/mobile.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="header-user">
+        <div class="avatar" id="headerAvatar">AK</div>
+        <div>
+          <div class="greeting" id="headerName">Memuat...</div>
+          <div class="subline" id="headerMeta">-</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./admin.html" id="hrdLinkTop" class="pill-link hidden" title="Buka Dashboard HRD">HRD</a>
+        <button type="button" id="installPwaBtn" class="pill-btn hidden">Install</button>
+      </div>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Main Scrollable Content -->
+    <main class="app-content">
+      <!-- TAB 1: ABSENSI -->
+      <section id="tab-absen" class="tab-panel active">
+        <div class="clock-card">
+          <div class="clock-top">
+            <span class="shift-badge" id="shiftBadge">Shift Reguler</span>
+            <span class="date-label" id="liveDate">--</span>
+          </div>
+          <div class="live-clock" id="liveClock">00:00:00</div>
+          <div class="today-summary" id="todaySummary">
+            <div class="summary-col">
+              <span class="label">Masuk</span>
+              <strong id="todayIn">--:--</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-col">
+              <span class="label">Pulang</span>
+              <strong id="todayOut">--:--</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-col">
+              <span class="label">Status</span>
+              <strong id="todayStatus" class="status-text">Belum Absen</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- GPS Geofence Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3>1. Lokasi GPS &amp; Geofencing</h3>
+            <button type="button" class="link-btn" onclick="refreshGPS()">Perbarui GPS</button>
+          </div>
+          <div class="gps-status-box" id="gpsStatusBox">
+            <div class="gps-dot checking" id="gpsDot"></div>
+            <div class="gps-info">
+              <strong id="gpsTitle">Mendeteksi lokasi GPS...</strong>
+              <span id="gpsSubtitle">Pastikan izin lokasi browser diaktifkan</span>
+            </div>
+          </div>
+          <div class="gps-actions-row">
+            <label class="switch-row">
+              <input type="checkbox" id="wfhToggle" />
+              <span>Mode WFH / Dinas Luar Kantor</span>
+            </label>
+            <button type="button" class="mini-btn" onclick="useOfficeCoordsDemo()" title="Simulasikan koordinat kantor untuk pengujian desktop">
+              Simulasi GPS Kantor
+            </button>
+          </div>
+        </div>
+
+        <!-- Camera Selfie Card -->
+        <div class="card" id="selfieCard">
+          <div class="card-header">
+            <h3>2. Foto Selfie Kehadiran</h3>
+            <button type="button" class="link-btn" id="retakeBtn" onclick="startCamera()" style="display:none;">Foto Ulang</button>
+          </div>
+          <div class="camera-box">
+            <video id="cameraPreview" autoplay playsinline muted class="hidden"></video>
+            <img id="selfiePreview" alt="Preview Selfie" class="hidden" />
+            <div id="cameraPlaceholder" class="camera-placeholder">
+              <div class="cam-icon">📷</div>
+              <p>Aktifkan kamera depan atau unggah foto untuk verifikasi wajah</p>
+            </div>
+            <canvas id="selfieCanvas" class="hidden"></canvas>
+          </div>
+          <div class="camera-controls">
+            <button type="button" class="btn-secondary" id="openCamBtn" onclick="startCamera()">Buka Kamera</button>
+            <button type="button" class="btn-primary-sm hidden" id="snapBtn" onclick="captureSelfie()">Ambil Foto</button>
+            <label class="btn-outline upload-label">
+              Pilih / Kamera HP
+              <input type="file" id="selfieFileInput" accept="image/*" capture="user" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Note & Clock Action -->
+        <div class="card">
+          <div class="form-group">
+            <label for="attendanceNote">Catatan (opsional)</label>
+            <input type="text" id="attendanceNote" placeholder="Contoh: Rapat klien di lokasi / WFH" maxlength="200" />
+          </div>
+          <button type="button" id="clockActionBtn" class="btn-clock-in" onclick="submitAttendance()">
+            ABSEN MASUK SEKARANG
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: RIWAYAT -->
+      <section id="tab-riwayat" class="tab-panel">
+        <div class="section-bar">
+          <h2>Riwayat Kehadiran</h2>
+          <input type="month" id="historyMonth" class="month-input" />
+        </div>
+        <div class="mini-stats-grid">
+          <div class="mini-stat">
+            <span id="statHadir">0</span>
+            <small>Total Hadir</small>
+          </div>
+          <div class="mini-stat ok">
+            <span id="statTepat">0</span>
+            <small>Tepat Waktu</small>
+          </div>
+          <div class="mini-stat warn">
+            <span id="statTelat">0</span>
+            <small>Terlambat</small>
+          </div>
+          <div class="mini-stat info">
+            <span id="statJam">0j</span>
+            <small>Total Jam</small>
+          </div>
+        </div>
+        <div id="historyList" class="list-stack">
+          <div class="empty-state">Memuat riwayat absensi...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CUTI & IZIN -->
+      <section id="tab-cuti" class="tab-panel">
+        <div class="quota-banner">
+          <div>
+            <span>Sisa Kuota Cuti Tahunan</span>
+            <strong id="leaveBalanceText">12 Hari</strong>
+          </div>
+          <span class="quota-pill" id="pendingLeaveBadge">0 Menunggu</span>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 12px;">Ajukan Cuti / Izin / Sakit</h3>
+          <form id="leaveForm">
+            <div class="form-group">
+              <label for="leaveType">Jenis Pengajuan</label>
+              <select id="leaveType" required>
+                <option value="cuti">Cuti Tahunan</option>
+                <option value="izin">Izin Keperluan</option>
+                <option value="sakit">Sakit</option>
+              </select>
+            </div>
+            <div class="two-col">
+              <div class="form-group">
+                <label for="leaveStart">Tanggal Mulai</label>
+                <input type="date" id="leaveStart" required />
+              </div>
+              <div class="form-group">
+                <label for="leaveEnd">Tanggal Selesai</label>
+                <input type="date" id="leaveEnd" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="leaveReason">Alasan / Keterangan</label>
+              <textarea id="leaveReason" rows="3" placeholder="Jelaskan alasan pengajuan Anda..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary-full" id="leaveSubmitBtn">Kirim Pengajuan ke HRD</button>
+          </form>
+        </div>
+
+        <h3 class="sub-heading">Daftar Pengajuan Saya</h3>
+        <div id="leaveList" class="list-stack">
+          <div class="empty-state">Memuat daftar pengajuan...</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFIL -->
+      <section id="tab-profil" class="tab-panel">
+        <div class="profile-hero">
+          <div class="profile-avatar" id="profileAvatar">AK</div>
+          <h2 id="profileName">-</h2>
+          <p id="profileRole">-</p>
+        </div>
+
+        <div class="card profile-details">
+          <div class="detail-row"><span>NIP / Kode</span><strong id="profCode">-</strong></div>
+          <div class="detail-row"><span>Email</span><strong id="profEmail">-</strong></div>
+          <div class="detail-row"><span>Telepon</span><strong id="profPhone">-</strong></div>
+          <div class="detail-row"><span>Shift Kerja</span><strong id="profShift">-</strong></div>
+          <div class="detail-row"><span>Jam Kerja</span><strong id="profHours">-</strong></div>
+          <div class="detail-row"><span>Kantor Utama</span><strong id="profOffice">-</strong></div>
+          <div class="detail-row"><span>Radius Geofence</span><strong id="profRadius">-</strong></div>
+        </div>
+
+        <a href="./admin.html" id="hrdLinkProfile" class="btn-primary-full hidden" style="text-align:center; display:block; text-decoration:none; margin-bottom:12px;">
+          Buka Dashboard Admin HRD
+        </a>
+
+        <button type="button" class="btn-danger-outline" onclick="logout()">Keluar dari Aplikasi</button>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="absen" onclick="switchTab('absen')">
+        <span class="nav-icon">📍</span>
+        <span>Absensi</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="riwayat" onclick="switchTab('riwayat')">
+        <span class="nav-icon">📅</span>
+        <span>Riwayat</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="cuti" onclick="switchTab('cuti')">
+        <span class="nav-icon">📝</span>
+        <span>Cuti &amp; Izin</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')">
+        <span class="nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./demo-backend.js"></script>
+  <script>
+    (function () {
+      const u = window.AbsenDemo.requireAuth();
+      if (!u) return;
+      document.getElementById('headerName').textContent = u.full_name;
+      document.getElementById('headerMeta').textContent = `${u.employee_code} • ${u.department}`;
+      document.getElementById('profileName').textContent = u.full_name;
+      document.getElementById('profileRole').textContent = `${u.position} • ${u.department}`;
+      document.getElementById('profCode').textContent = u.employee_code;
+      document.getElementById('profEmail').textContent = u.email;
+      document.getElementById('profPhone').textContent = u.phone || '-';
+      document.getElementById('profShift').textContent = u.shift_name || '-';
+      document.getElementById('profHours').textContent = `${u.shift_start || '-'} - ${u.shift_end || '-'}`;
+      document.getElementById('profOffice').textContent = u.office_name || '-';
+      document.getElementById('profRadius').textContent = `${u.office_radius || 150} meter`;
+      if (u.role === 'hrd') {
+        document.getElementById('hrdLinkTop').classList.remove('hidden');
+        document.getElementById('hrdLinkProfile').classList.remove('hidden');
+      }
+    })();
+  </script>
+  <script src="./static/js/mobile.js"></script>
+</body>
+</html>

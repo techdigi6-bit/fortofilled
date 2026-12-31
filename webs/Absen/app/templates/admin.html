@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png" />
+  <title>Dashboard Admin HRD - AbsenKu</title>
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-left">
+          <div class="brand-badge">AK</div>
+          <div class="brand-text">
+            <strong>AbsenKu HRD</strong>
+            <span>Admin Control Panel</span>
+          </div>
+        </div>
+        <button type="button" class="collapse-btn" id="collapseSidebarBtn" onclick="toggleSidebarCollapse()" title="Ciutkan / Perluas Sidebar" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="side-link active" data-view="overview" onclick="switchView('overview')" title="Ringkasan Hari Ini">
+          <span class="nav-main"><span class="nav-ico">📊</span><span class="nav-label">Ringkasan Hari Ini</span></span>
+        </button>
+        <button type="button" class="side-link" data-view="attendance" onclick="switchView('attendance')" title="Log & Laporan Absensi">
+          <span class="nav-main"><span class="nav-ico">🕒</span><span class="nav-label">Log &amp; Laporan Absensi</span></span>
+        </button>
+        <button type="button" class="side-link" data-view="leaves" onclick="switchView('leaves')" title="Approval Cuti & Izin">
+          <span class="nav-main"><span class="nav-ico">📝</span><span class="nav-label">Approval Cuti &amp; Izin</span></span>
+          <span class="nav-count hidden" id="navLeaveCount">0</span>
+        </button>
+        <button type="button" class="side-link" data-view="employees" onclick="switchView('employees')" title="Data Karyawan">
+          <span class="nav-main"><span class="nav-ico">👥</span><span class="nav-label">Data Karyawan</span></span>
+        </button>
+        <button type="button" class="side-link" data-view="settings" onclick="switchView('settings')" title="Shift & Lokasi Kantor">
+          <span class="nav-main"><span class="nav-ico">🏢</span><span class="nav-label">Shift &amp; Lokasi Kantor</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/m" class="side-action" title="Buka Mode Mobile">
+          <span class="nav-ico">📱</span><span class="nav-label">Buka Mode Mobile</span>
+        </a>
+        <button type="button" class="side-action danger" onclick="logout()" title="Keluar">
+          <span class="nav-ico">🚪</span><span class="nav-label">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <h1 id="pageTitle">Ringkasan Kehadiran Hari Ini</h1>
+            <p id="pageSubtitle">Monitoring absensi real-time seluruh karyawan</p>
+          </div>
+        </div>
+        <div class="topbar-user">
+          <div class="user-pill">
+            <span class="dot-online"></span>
+            <span>{{ user.full_name }} ({{ user.employee_code }})</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="adminToast" class="admin-toast hidden"></div>
+
+      <main class="content">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-panel active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Karyawan Aktif</span>
+              <strong class="kpi-value" id="kpiTotal">0</strong>
+              <small class="kpi-sub">Terdaftar di sistem</small>
+            </div>
+            <div class="kpi-card ok">
+              <span class="kpi-label">Hadir Hari Ini</span>
+              <strong class="kpi-value" id="kpiHadir">0</strong>
+              <small class="kpi-sub" id="kpiHadirSub">0 tepat waktu &bull; 0 telat</small>
+            </div>
+            <div class="kpi-card warn">
+              <span class="kpi-label">Terlambat</span>
+              <strong class="kpi-value" id="kpiTelat">0</strong>
+              <small class="kpi-sub">Melewati toleransi shift</small>
+            </div>
+            <div class="kpi-card info">
+              <span class="kpi-label">Cuti / Izin / WFH</span>
+              <strong class="kpi-value" id="kpiLeaveWfh">0</strong>
+              <small class="kpi-sub" id="kpiBelumSub">0 belum absen</small>
+            </div>
+            <div class="kpi-card accent" onclick="switchView('leaves')" style="cursor:pointer;">
+              <span class="kpi-label">Menunggu Approval</span>
+              <strong class="kpi-value" id="kpiPending">0</strong>
+              <small class="kpi-sub">Klik untuk tinjau cuti/izin</small>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Tren Kehadiran 7 Hari Terakhir</h3>
+                <div class="legend">
+                  <span class="leg ok"><i></i> Tepat Waktu</span>
+                  <span class="leg warn"><i></i> Terlambat</span>
+                </div>
+              </div>
+              <div id="weeklyChart" class="chart-box"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Kehadiran per Departemen</h3>
+              </div>
+              <div id="deptBreakdown" class="dept-list"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Aktivitas Absensi Hari Ini</h3>
+              <button type="button" class="btn-outline-sm" onclick="loadOverview()">Segarkan</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Karyawan</th>
+                    <th>Departemen</th>
+                    <th>Masuk</th>
+                    <th>Pulang</th>
+                    <th>Lokasi / Jarak</th>
+                    <th>Selfie</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="todayFeedBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LOG & LAPORAN ABSENSI -->
+        <section id="view-attendance" class="view-panel">
+          <div class="panel-card">
+            <div class="filter-bar">
+              <input type="date" id="attStart" />
+              <input type="date" id="attEnd" />
+              <select id="attDept"><option value="">Semua Departemen</option></select>
+              <select id="attStatus">
+                <option value="">Semua Status</option>
+                <option value="hadir">Hadir</option>
+                <option value="terlambat">Terlambat</option>
+                <option value="cuti">Cuti</option>
+                <option value="izin">Izin</option>
+                <option value="sakit">Sakit</option>
+                <option value="alpha">Alpha</option>
+              </select>
+              <input type="text" id="attSearch" placeholder="Cari nama / NIP..." />
+              <button type="button" class="btn-primary-sm" onclick="loadAttendance()">Filter</button>
+              <button type="button" class="btn-export" onclick="exportAttendanceCSV()">⬇ Export CSV (Excel)</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Karyawan</th>
+                    <th>Shift</th>
+                    <th>Masuk / Pulang</th>
+                    <th>Durasi</th>
+                    <th>GPS &amp; Mode</th>
+                    <th>Selfie</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="attTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: APPROVAL CUTI & IZIN -->
+        <section id="view-leaves" class="view-panel">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Daftar Pengajuan Cuti, Izin &amp; Sakit</h3>
+              <select id="leaveFilterStatus" onchange="loadLeaves()" class="compact-select">
+                <option value="">Semua Status</option>
+                <option value="pending" selected>Menunggu Persetujuan</option>
+                <option value="approved">Disetujui</option>
+                <option value="rejected">Ditolak</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Karyawan</th>
+                    <th>Jenis</th>
+                    <th>Tanggal</th>
+                    <th>Durasi</th>
+                    <th>Alasan</th>
+                    <th>Status</th>
+                    <th>Aksi HRD</th>
+                  </tr>
+                </thead>
+                <tbody id="leaveTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: DATA KARYAWAN -->
+        <section id="view-employees" class="view-panel">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div class="filter-bar" style="margin-bottom:0; flex:1;">
+                <input type="text" id="empSearch" placeholder="Cari nama, NIP, atau email..." oninput="loadEmployees()" />
+                <select id="empDeptFilter" onchange="loadEmployees()">
+                  <option value="">Semua Departemen</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary-sm" onclick="openEmployeeModal()">+ Tambah Karyawan</button>
+            </div>
+            <div class="table-wrap" style="margin-top:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>NIP</th>
+                    <th>Nama &amp; Email</th>
+                    <th>Departemen / Jabatan</th>
+                    <th>Shift</th>
+                    <th>Kantor</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="empTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SHIFT & LOKASI KANTOR -->
+        <section id="view-settings" class="view-panel">
+          <div class="settings-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Manajemen Shift Kerja</h3>
+                <button type="button" class="btn-primary-sm" onclick="openShiftModal()">+ Tambah Shift</button>
+              </div>
+              <div id="shiftList" class="cards-stack"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Lokasi Kantor &amp; Geofencing</h3>
+                <button type="button" class="btn-primary-sm" onclick="openOfficeModal()">+ Tambah Lokasi</button>
+              </div>
+              <div id="officeList" class="cards-stack"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: SELFIE & GPS PREVIEW -->
+  <div id="photoModal" class="modal hidden" onclick="closeModal('photoModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="photoModalTitle">Foto Kehadiran</h3>
+        <button type="button" class="close-btn" onclick="closeModal('photoModal')">&times;</button>
+      </div>
+      <div id="photoModalBody" class="photo-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EMPLOYEE FORM -->
+  <div id="empModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="empModalTitle">Tambah Karyawan</h3>
+        <button type="button" class="close-btn" onclick="closeModal('empModal')">&times;</button>
+      </div>
+      <form id="empForm">
+        <input type="hidden" id="empId" />
+        <div class="form-grid">
+          <div class="fg"><label>NIP / Kode</label><input type="text" id="empCode" required placeholder="EMP-007" /></div>
+          <div class="fg"><label>Nama Lengkap</label><input type="text" id="empName" required /></div>
+          <div class="fg"><label>Email</label><input type="email" id="empEmail" required /></div>
+          <div class="fg"><label>Telepon</label><input type="text" id="empPhone" /></div>
+          <div class="fg"><label>Departemen</label><input type="text" id="empDept" required placeholder="Engineering" /></div>
+          <div class="fg"><label>Jabatan</label><input type="text" id="empPos" required placeholder="Staff" /></div>
+          <div class="fg"><label>Shift Kerja</label><select id="empShift"></select></div>
+          <div class="fg"><label>Lokasi Kantor</label><select id="empOffice"></select></div>
+          <div class="fg">
+            <label>Role</label>
+            <select id="empRole">
+              <option value="employee">Karyawan</option>
+              <option value="hrd">Admin HRD</option>
+            </select>
+          </div>
+          <div class="fg"><label>Kuota Cuti/Tahun</label><input type="number" id="empQuota" value="12" min="0" max="60" /></div>
+          <div class="fg full"><label id="empPwLabel">Kata Sandi</label><input type="password" id="empPassword" placeholder="Default: karyawan123" /></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-sm" onclick="closeModal('empModal')">Batal</button>
+          <button type="submit" class="btn-primary-sm">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SHIFT FORM -->
+  <div id="shiftModal" class="modal hidden">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h3 id="shiftModalTitle">Tambah Shift Kerja</h3>
+        <button type="button" class="close-btn" onclick="closeModal('shiftModal')">&times;</button>
+      </div>
+      <form id="shiftForm">
+        <input type="hidden" id="shiftId" />
+        <div class="fg"><label>Nama Shift</label><input type="text" id="shiftName" required placeholder="Shift Pagi" /></div>
+        <div class="form-grid">
+          <div class="fg"><label>Jam Masuk</label><input type="time" id="shiftStart" required /></div>
+          <div class="fg"><label>Jam Pulang</label><input type="time" id="shiftEnd" required /></div>
+        </div>
+        <div class="form-grid">
+          <div class="fg"><label>Toleransi Telat (menit)</label><input type="number" id="shiftGrace" value="15" min="0" max="120" /></div>
+          <div class="fg"><label>Hari Kerja</label><input type="text" id="shiftDays" value="Senin-Jumat" /></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-sm" onclick="closeModal('shiftModal')">Batal</button>
+          <button type="submit" class="btn-primary-sm">Simpan Shift</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: OFFICE FORM -->
+  <div id="officeModal" class="modal hidden">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h3 id="officeModalTitle">Tambah Lokasi Kantor</h3>
+        <button type="button" class="close-btn" onclick="closeModal('officeModal')">&times;</button>
+      </div>
+      <form id="officeForm">
+        <input type="hidden" id="officeId" />
+        <div class="fg"><label>Nama Lokasi</label><input type="text" id="officeName" required placeholder="Kantor Cabang Surabaya" /></div>
+        <div class="fg"><label>Alamat</label><input type="text" id="officeAddress" required /></div>
+        <div class="form-grid">
+          <div class="fg"><label>Latitude</label><input type="number" step="any" id="officeLat" required placeholder="-6.2246" /></div>
+          <div class="fg"><label>Longitude</label><input type="number" step="any" id="officeLng" required placeholder="106.8095" /></div>
+        </div>
+        <div class="fg"><label>Radius Geofence (meter)</label><input type="number" id="officeRadius" value="150" min="20" max="5000" required /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-sm" onclick="closeModal('officeModal')">Batal</button>
+          <button type="submit" class="btn-primary-sm">Simpan Lokasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ATTENDANCE CORRECTION -->
+  <div id="attEditModal" class="modal hidden">
+    <div class="modal-card small">
+      <div class="modal-head">
+        <h3>Koreksi Status Absensi</h3>
+        <button type="button" class="close-btn" onclick="closeModal('attEditModal')">&times;</button>
+      </div>
+      <form id="attEditForm">
+        <input type="hidden" id="attEditId" />
+        <div class="fg">
+          <label>Status</label>
+          <select id="attEditStatus">
+            <option value="hadir">Hadir</option>
+            <option value="terlambat">Terlambat</option>
+            <option value="izin">Izin</option>
+            <option value="sakit">Sakit</option>
+            <option value="cuti">Cuti</option>
+            <option value="alpha">Alpha</option>
+          </select>
+        </div>
+        <div class="fg"><label>Menit Terlambat</label><input type="number" id="attEditLate" min="0" /></div>
+        <div class="fg"><label>Catatan HRD</label><input type="text" id="attEditNote" /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-sm" onclick="closeModal('attEditModal')">Batal</button>
+          <button type="submit" class="btn-primary-sm">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

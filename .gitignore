@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+webs/*/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment & local files
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

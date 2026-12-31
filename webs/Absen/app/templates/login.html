@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png" />
+  <title>Masuk - AbsenKu HRIS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #115e59 0%, #0f172a 55%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+    }
+    .brand h1 { font-size: 22px; font-weight: 800; color: var(--text); }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .error-box {
+      display: none;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .demo-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+    .demo-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .demo-btn {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .demo-btn:hover { border-color: var(--primary); background: #f0fdfa; }
+    .demo-btn strong { display: block; font-size: 13px; color: var(--text); }
+    .demo-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">AK</div>
+      <div>
+        <h1>AbsenKu</h1>
+        <p>Absensi Mobile Karyawan &amp; Dashboard HRD</p>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email atau NIP Karyawan</label>
+        <input type="text" id="email" name="email" placeholder="contoh: budi@perusahaan.id" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required autocomplete="current-password" />
+      </div>
+      <button type="submit" id="submitBtn" class="btn-primary">Masuk</button>
+    </form>
+
+    <div class="demo-section">
+      <div class="demo-title">Akun Demo Cepat</div>
+      <div class="demo-grid">
+        <button type="button" class="demo-btn" onclick="fillDemo('budi@perusahaan.id', 'karyawan123')">
+          <strong>App Karyawan</strong>
+          <span>budi@perusahaan.id</span>
+        </button>
+        <button type="button" class="demo-btn" onclick="fillDemo('hrd@perusahaan.id', 'hrd12345')">
+          <strong>Dashboard HRD</strong>
+          <span>hrd@perusahaan.id</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function fillDemo(email, pw) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pw;
+      document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('errorBox');
+      const btn = document.getElementById('submitBtn');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || 'Gagal login.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Masuk';
+          return;
+        }
+        window.location.href = data.redirect || '/m';
+      } catch (err) {
+        errBox.textContent = 'Terjadi gangguan jaringan. Coba lagi.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
