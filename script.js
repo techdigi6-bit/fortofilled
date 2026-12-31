@@ -6,13 +6,9 @@
 const SITE_CONFIG = {
   teamName: 'Tim ProtoFino',
   brandName: 'ProtoFino',
-  email: 'halo@protofino.dev',
-  // Format internasional tanpa "+" atau spasi untuk URL wa.me
+  // Konfigurasi WhatsApp tim ProtoFino
   whatsappNumber: '6281234567890',
   whatsappDisplay: '+62 812-3456-7890',
-  // Opsional: isi dengan endpoint Formspree / API backend jika ingin kirim email otomatis
-  // Contoh: 'https://formspree.io/f/xxxxxxx'
-  formEndpoint: '',
   defaultWaMessages: {
     general: 'Halo Tim ProtoFino, kami melihat portofolio agensi Anda dan ingin berdiskusi tentang pembuatan website/aplikasi.',
     'project-inquiry': 'Halo Tim ProtoFino, kami tertarik bekerja sama untuk membuat aplikasi custom dan ingin konsultasi kebutuhan proyek.'
@@ -163,12 +159,6 @@ function escapeHtml(str) {
 
 /* Populate Config Values & WhatsApp Links */
 function hydrateConfig() {
-  const emailDisplay = document.getElementById('contactEmailDisplay');
-  if (emailDisplay) {
-    emailDisplay.textContent = SITE_CONFIG.email;
-    emailDisplay.href = `mailto:${SITE_CONFIG.email}`;
-  }
-
   const phoneDisplay = document.getElementById('contactPhoneDisplay');
   if (phoneDisplay) {
     phoneDisplay.textContent = SITE_CONFIG.whatsappDisplay;
@@ -276,11 +266,6 @@ function renderProjects() {
   if (!grid) return;
 
   grid.innerHTML = PROJECTS.map((project) => {
-    const tagsHtml = project.stack
-      .slice(0, 4)
-      .map((tech) => `<span class="tag">${escapeHtml(tech)}</span>`)
-      .join('');
-
     const waMsg = `Halo Tim ProtoFino, saya melihat proyek ${project.title} (${project.subtitle}) di portofolio Anda dan tertarik bekerja sama untuk proyek serupa.`;
 
     return `
@@ -296,7 +281,6 @@ function renderProjects() {
           </div>
           <h3 class="project-title">${escapeHtml(project.title)}</h3>
           <p class="project-desc">${escapeHtml(project.shortDesc)}</p>
-          <div class="card-tags">${tagsHtml}</div>
           <div class="project-footer">
             <button type="button" class="project-detail-btn" data-open-project="${escapeHtml(project.id)}">
               <span>Lihat Studi Kasus</span>
@@ -392,14 +376,9 @@ function openProjectModal(projectId) {
     .map((f) => `<li>${escapeHtml(f)}</li>`)
     .join('');
 
-  document.getElementById('modalStack').innerHTML = project.stack
-    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-    .join('');
-
   const waMsg = `Halo Tim ProtoFino, saya baru melihat studi kasus "${project.title}" di portofolio Anda. Kami tertarik membuat proyek serupa, boleh diskusi?`;
   document.getElementById('modalWaBtn').href = buildWhatsAppUrl(waMsg);
   document.getElementById('modalDemoBtn').href = project.demoUrl;
-  document.getElementById('modalRepoBtn').href = project.repoUrl;
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -430,29 +409,16 @@ function initModal() {
   });
 }
 
-/* Contact Form & Copy Email */
+/* Contact Form (WhatsApp Only) */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   const successState = document.getElementById('formSuccessState');
   const messageInput = document.getElementById('clientMessage');
   const charCount = document.getElementById('charCount');
-  const sendFormWaBtn = document.getElementById('sendFormWaBtn');
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
   const sendAnotherBtn = document.getElementById('sendAnotherBtn');
   const copySummaryBtn = document.getElementById('copySummaryBtn');
 
   let lastSummary = '';
-
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(SITE_CONFIG.email);
-        showToast('Alamat email berhasil disalin.');
-      } catch (e) {
-        showToast(`Email: ${SITE_CONFIG.email}`);
-      }
-    });
-  }
 
   if (messageInput && charCount) {
     const updateCount = () => {
@@ -468,10 +434,6 @@ function initContactForm() {
     name: {
       input: document.getElementById('clientName'),
       error: document.getElementById('errorName')
-    },
-    email: {
-      input: document.getElementById('clientEmail'),
-      error: document.getElementById('errorEmail')
     },
     phone: {
       input: document.getElementById('clientPhone'),
@@ -506,7 +468,6 @@ function initContactForm() {
   function getFormData() {
     return {
       name: fields.name.input.value.trim(),
-      email: fields.email.input.value.trim(),
       phone: fields.phone.input.value.trim(),
       service: fields.service.input.value.trim(),
       budget: fields.budget.input.value.trim(),
@@ -514,7 +475,7 @@ function initContactForm() {
     };
   }
 
-  function validate(data, requireAll = true) {
+  function validate(data) {
     clearAllErrors();
     let valid = true;
 
@@ -523,17 +484,9 @@ function initContactForm() {
       valid = false;
     }
 
-    if (requireAll) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!data.email || !emailRegex.test(data.email)) {
-        setError('email', 'Masukkan alamat email yang valid.');
-        valid = false;
-      }
-
-      if (!data.service) {
-        setError('service', 'Pilih jenis layanan yang dibutuhkan.');
-        valid = false;
-      }
+    if (!data.service) {
+      setError('service', 'Pilih jenis layanan yang dibutuhkan.');
+      valid = false;
     }
 
     if (data.phone && !/^[\d+\s()-]{8,20}$/.test(data.phone)) {
@@ -554,7 +507,6 @@ function initContactForm() {
       `Halo ${SITE_CONFIG.teamName}, saya ingin berdiskusi tentang proyek baru:`,
       '',
       `Nama: ${data.name}`,
-      data.email ? `Email: ${data.email}` : null,
       data.phone ? `WhatsApp: ${data.phone}` : null,
       data.service ? `Layanan: ${data.service}` : null,
       data.budget ? `Estimasi Budget: ${data.budget}` : null,
@@ -573,68 +525,34 @@ function initContactForm() {
     input.addEventListener(evt, () => setError(key, ''));
   });
 
-  // Direct Send via WhatsApp button
-  if (sendFormWaBtn) {
-    sendFormWaBtn.addEventListener('click', () => {
-      const data = getFormData();
-      if (!validate(data, false)) {
-        showToast('Lengkapi nama dan pesan Anda terlebih dahulu.');
-        return;
-      }
-      const url = buildWhatsAppUrl(formatSummary(data));
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast('Membuka WhatsApp dengan pesan Anda...');
-    });
-  }
-
-  // Submit Contact Form
-  form.addEventListener('submit', async (e) => {
+  // Submit Contact Form directly via WhatsApp
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = getFormData();
-    if (!validate(data, true)) {
+    if (!validate(data)) {
       showToast('Mohon periksa kembali kolom yang belum lengkap.');
       return;
     }
 
-    const submitBtn = document.getElementById('submitBtn');
-    const labelEl = submitBtn.querySelector('.btn-label');
-    submitBtn.disabled = true;
-    if (labelEl) labelEl.textContent = 'Mengirim...';
-
     const summary = formatSummary(data);
     lastSummary = summary;
+    const waUrl = buildWhatsAppUrl(summary);
 
     try {
-      if (SITE_CONFIG.formEndpoint) {
-        const res = await fetch(SITE_CONFIG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (!res.ok) throw new Error('Gagal mengirim ke server.');
-      } else {
-        // Simulasi singkat agar UX halus + simpan lokal sebagai arsip klien
-        await new Promise((resolve) => setTimeout(resolve, 450));
-        try {
-          const prev = JSON.parse(localStorage.getItem('protofino-inquiries') || '[]');
-          prev.push({ ...data, sentAt: new Date().toISOString() });
-          localStorage.setItem('protofino-inquiries', JSON.stringify(prev.slice(-10)));
-        } catch (err) {}
-      }
+      const prev = JSON.parse(localStorage.getItem('protofino-inquiries') || '[]');
+      prev.push({ ...data, sentAt: new Date().toISOString() });
+      localStorage.setItem('protofino-inquiries', JSON.stringify(prev.slice(-10)));
+    } catch (err) {}
 
-      document.getElementById('successName').textContent = data.name;
-      document.getElementById('successSummary').textContent = summary;
-      document.getElementById('successWaBtn').href = buildWhatsAppUrl(summary);
+    document.getElementById('successName').textContent = data.name;
+    document.getElementById('successSummary').textContent = summary;
+    document.getElementById('successWaBtn').href = waUrl;
 
-      form.hidden = true;
-      successState.hidden = false;
-      showToast('Pesan Anda berhasil terkirim!');
-    } catch (err) {
-      showToast('Gagal mengirim formulir. Coba gunakan tombol WhatsApp.');
-    } finally {
-      submitBtn.disabled = false;
-      if (labelEl) labelEl.textContent = 'Kirim Pesan';
-    }
+    form.hidden = true;
+    successState.hidden = false;
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    showToast('Membuka WhatsApp dengan pesan Anda...');
   });
 
   if (copySummaryBtn) {
