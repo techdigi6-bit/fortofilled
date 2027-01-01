@@ -319,7 +319,7 @@ export default function App() {
 
   // Customer-facing luxury boutique Storefront
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#1F1D1B]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#1A1715]">
       <Navbar
         currentView={view}
         cartCount={totalCartCount}
@@ -388,7 +388,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-[60] max-w-sm px-4 py-3 text-sm font-medium text-white bg-[#1F1D1B] border border-white/10 shadow-lg rounded-sm"
+          className="fixed bottom-5 left-5 z-[60] max-w-sm px-5 py-3 text-sm font-medium text-[#FAF8F4] bg-[#0F2620] border border-[#D4B47A]/40 shadow-xl rounded-full anim-fade-up"
         >
           {toastMessage}
         </div>

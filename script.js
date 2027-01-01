@@ -7,8 +7,8 @@ const SITE_CONFIG = {
   teamName: 'Tim ProtoFino',
   brandName: 'ProtoFino',
   // Konfigurasi WhatsApp tim ProtoFino
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '+62 812-3456-7890',
+  whatsappNumber: '6281224451708',
+  whatsappDisplay: '+62 812-2445-1708',
   defaultWaMessages: {
     general: 'Halo Tim ProtoFino, kami melihat portofolio agensi Anda dan ingin berdiskusi tentang pembuatan website/aplikasi.',
     'project-inquiry': 'Halo Tim ProtoFino, kami tertarik bekerja sama untuk membuat aplikasi custom dan ingin konsultasi kebutuhan proyek.'
